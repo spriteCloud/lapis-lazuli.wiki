@@ -74,14 +74,23 @@ ll.browser.find([
 ])
 
 # Find element where an attribute contains something. 
-# Uses XPath instead of the slower regexes ll.browser.a(:href => /account\/login/)
-ll.browser.find(:like => {:element => :a, :attribute => :href, :include => "account/login"})
+# Uses XPath instead of the slower regexes:
+# ll.browser.a(:href => /account\/login/)
+ll.browser.find(:like => {
+    :element => :a, 
+    :attribute => :href, 
+    :include => "account/login"
+})
 # A shorthand
 ll.browser.find(:like => [:a, :href, "account/login"])
 # Finding a single class is also possible if you add spaces around it
 ll.browser.find(:like => [:a, :class, " login "])
 # And also support for XPath text
-ll.browser.find(:like => {:element => :a, :attribute => :text, :include => "Login"})
+ll.browser.find(:like => {
+    :element => :a, 
+    :attribute => :text, 
+    :include => "Login"
+})
 
 # Finding based on name, id or text
 ll.browser.find("login")
