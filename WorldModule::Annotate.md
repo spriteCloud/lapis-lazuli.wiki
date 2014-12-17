@@ -1,4 +1,4 @@
-# `WorldModule::Annotate`
+# WorldModule::Annotate
 
 Annotations are an enhanced version of [cucumber's embed functionality](http://cukes.info/reports.html) - they allow you to annotate your current step with extra information:
 
