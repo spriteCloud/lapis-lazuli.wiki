@@ -1,2 +1,2 @@
-[[Home]]
-[[Browser Basics]]
+- [[Home]]
+- [[Browser Basics]]
