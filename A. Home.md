@@ -37,7 +37,7 @@ require 'lapis_lazuli/cucumber'
 World(LapisLazuli)
 ```
 
-# Generating a new Cucumber/LapisLazuli Project
+# New Projects
 
 In many cases you will be starting out with a new test automation suite. LapisLazuli helps you with that, by creating one from a template included in the library:
 
