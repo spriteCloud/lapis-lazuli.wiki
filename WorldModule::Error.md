@@ -60,7 +60,7 @@ end
 
 Which debugger is started depends on the ruby version, and if you have any debugger module installed with your test suite.
 
-- For Ruby 2.0 and above, LapisLazuli will try to start (byebug)[https://github.com/deivid-rodriguez/byebug]
-- For Ruby versions below 2.0, LapisLazuli will try to start (debugger)[https://rubygems.org/gems/debugger]
+- For Ruby 2.0 and above, LapisLazuli will try to start [byebug](https://github.com/deivid-rodriguez/byebug)
+- For Ruby versions below 2.0, LapisLazuli will try to start [debugger](https://rubygems.org/gems/debugger)
 
 Note that the debugger cannot be started automatically when a step fails, due to the way cucumber notifies of step failures. It must be started as part of a step definition block, or you would not see your test code's stack. For that reason, _it is highly recommended that you catch all errors, and use the `error` function to report them_.
