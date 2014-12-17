@@ -25,6 +25,28 @@ World(LapisLazuli::WorldModule::Annotate)
 
 There's one caveat: the most useful `WorldModule` is the `Browser` module, which handles creating and destroying an enhanced watir browser instance for you. To do so, this module includes quite a few other `WorldModules`. In fact, it's not the only module that does so. In many cases, then, simply including all of LapisLazuli is going to be the easiest.
 
+Lapis Lazuli library consist of a module called LapisLazuli and its main class LapisLazuli.
+The class is a singleton, which means that any reference to LL will be the same instance with links to the same browser window.
+
+In order to get the full power of LapisLazuli, you will most likely want to automatically add the hooks from the [[hooks|WorldModule::Hooks]] module. You can do this by also requiring the `cucumber` file:
+
+```ruby
+# features/support/env.rb
+require 'lapis_lazuli'
+require 'lapis_lazuli/cucumber'
+World(LapisLazuli)
+```
+
+# Generating a new Cucumber/LapisLazuli Project
+
+In many cases you will be starting out with a new test automation suite. LapisLazuli helps you with that, by creating one from a template included in the library:
+
+```
+$ lapis_lazuli create <projectpath>
+```
+
+A skeleton test suite with LapisLazuli loaded will be created at the given project path. You can use `create` - or it's alias `update` - to keep the test suite up-to-date when you upgrade to a new version of LapisLazuli, too.
+
 # Documentation Structure
 
 Because of the structure of the library, the wiki documentation is structured by `WorldModule` and `BrowserModule`, too.
