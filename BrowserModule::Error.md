@@ -12,7 +12,7 @@ The error module extends the Watir browser with a few error detection functions.
 ```ruby
 Given(/I do foo/) do
   if browser.has_error?
-    error "Browser has errors: #{get_http_status}"
+    error "Browser has errors: #{browser.get_http_status}"
   end
 end
 ```
