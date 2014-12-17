@@ -24,3 +24,5 @@ log.level = "WARN"       # same as above
 The module's configuration values are mostly concerned with the log file location. By default, the location of the log file is the `log_dir` configuration option, and the name is the same as the configuration file, except with the `.log` extension.
 
 Alternatively you can provide the `log_file` configuration option to override the location and name entirely.
+
+You can also specify a `log_level` configuration option instead of specifying it in code as shown above.
