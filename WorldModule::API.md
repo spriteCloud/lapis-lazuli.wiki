@@ -1,4 +1,4 @@
-# `WorldModule::API`
+# WorldModule::API
 
 The API module provides simpler functionality for testing of web APIs.
 
