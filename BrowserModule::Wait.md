@@ -21,4 +21,5 @@ Selectors for wait functions are identical to selectors for find functions, with
 browser.wait(:timeout => 5, :text => "Hello World")
 browser.wait(:timeout => 5, :text => /Hello World/i)
 browser.wait(:timeout => 10, :id => "foo", :condition => :while)
+browser.multi_wait_all(:div, :span)
 ```
