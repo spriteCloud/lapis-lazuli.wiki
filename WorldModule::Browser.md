@@ -37,3 +37,5 @@ Second, the `CLOSE_BROWSER_AFTER` environment variable or the `close_browser_aft
 # Further Reading
 
 The browser instance that is returned is an enhanced version of the watir browser. Read documentation on `BrowserModules` for details on what it can do.
+
+The browser instances created also automatically uses the proxy set up in the [[Proxy|WorldModule::Proxy]] module.
