@@ -8,6 +8,7 @@ The logging module primarily provides a `log` instance that is an almost regular
 Given(/I do foo/) do
   log.info "this is an info message"
 end
+```
 
 # Log Levels
 
