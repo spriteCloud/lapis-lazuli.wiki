@@ -39,6 +39,15 @@ end
 World(LapisLazuli, Foo)
 ```
 
+And
+
+```ruby
+# features/step_definitions/steps.rb
+Given(/I do foo/) do
+  bar # now exists
+end
+```
+
 # BrowserModule
 
 Developing browser modules follows much the same pattern. You write your code in a module, and then instead of registering it with the World object, you inform LapisLazuli that you want to include it as a BrowserModule.
@@ -58,6 +67,15 @@ end
 
 World(LapisLazuli)
 LapisLazuli::WorldModule::Browser.browser_module(Foo)
+```
+
+And
+
+```ruby
+# features/step_definitions/steps.rb
+Given(/I do foo/) do
+  browser.bar # now exists
+end
 ```
 
 *Note:* The `browser_module` functionality is not yet included in version 0.5.0 of LapisLazuli, but a later addition.
