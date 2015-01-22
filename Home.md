@@ -37,6 +37,20 @@ require 'lapis_lazuli/cucumber'
 World(LapisLazuli)
 ```
 
+# Interactive Usage
+
+Interactive usage of LapisLazuli in `irb` is just as easily possible:
+
+```bash
+$ irb
+irb(main):001:0> require 'lapis_lazuli'
+=> true
+irb(main):002:0> include LapisLazuli
+=> Object
+irb(main):003:0> browser.goto "http://www.spritecloud.com"
+=> "http://www.spritecloud.com/"
+```
+
 # New Projects
 
 In many cases you will be starting out with a new test automation suite. LapisLazuli helps you with that, by creating one from a template included in the library:
