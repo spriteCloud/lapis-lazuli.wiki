@@ -48,4 +48,14 @@ LapisLazuli.Start do |scenario|
 end
 ```
 
+In particular, this works:
+
+```ruby
+LapisLazuli.Start do
+  if current_env == 'local'
+    # do something for this environment
+  end
+end
+```
+
 **Note** that as in cucumber, multiple hooks for the same event are executed in the order in which their code is loaded.
