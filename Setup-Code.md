@@ -1,7 +1,5 @@
 # Setup Code
 
-_This page describes a best practice, outside of the scope of LapisLazuli functionality._
-
 Cucumber projects quite often require
 
 1. Some set up code to be run before or after each scenario, or
@@ -75,3 +73,7 @@ Before do
   do_something_complex_once
 end
 ```
+
+## LapisLazuli functionality
+
+As of versions > 0.6.0, LapisLazuli provides helper functionality for running setup code once, at the start of a test suite. See the [[WorldModule::Hooks]] for details.
