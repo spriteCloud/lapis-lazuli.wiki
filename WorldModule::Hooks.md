@@ -47,3 +47,5 @@ LapisLazuli.Start do |scenario|
   # same, but 'scenario' refers to the first executed scenario
 end
 ```
+
+**Note** that as in cucumber, multiple hooks for the same event are executed in the order in which their code is loaded.
