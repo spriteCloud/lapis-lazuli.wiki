@@ -37,7 +37,7 @@ browser.find(:some_option => value, :selectors => selector1)
 browser.multi_find(selector1, selector2, ...)
 browser.multi_find(:some_option => value, :selectors => [selector1, selector2, ...])
 
-# browser.multi_find_all same as browser.multifind
+# browser.multi_find_all same as browser.multi_find
 ```
 
 This syntax affords the flexibility of providing options to the functions, without forcing you to provide any.
@@ -83,9 +83,6 @@ browser.find({:like => :a}) # xpath
 
 # same as browser.a(:href => /test/)
 browser.find(:a => {:href => /test/})
-
-# Find a link or if we can't find one a span (failovers)
-browser.multi_find(:a, :span)   
 
 # More complicated version:
 browser.find(
