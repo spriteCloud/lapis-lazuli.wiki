@@ -29,8 +29,8 @@ You should not usually need to use this function directly, but instead use one o
 All find functions accept much the same parameters; the general syntax is this:
 
 ```ruby
-browser.find(selector)
-browser.find(:some_option => value, :selectors => selector1)
+browser.find(selector1)
+browser.find(:some_option => value, :selectors => [selector1])
 
 # browser.find_all same as browser.find
 
