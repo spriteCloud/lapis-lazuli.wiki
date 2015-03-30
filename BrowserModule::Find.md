@@ -85,7 +85,7 @@ browser.find({:like => :a}) # xpath
 browser.find(:a => {:href => /test/})
 
 # Find a link or if we can't find one a span (failovers)
-browser.find([:a, :span])   
+browser.multi_find(:a, :span)   
 
 # More complicated version:
 browser.find(
