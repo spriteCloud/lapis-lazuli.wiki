@@ -6,8 +6,8 @@ There are four main functions for helping with this:
 
 1. `find` finds a single element matching the specifications passed to it.
 1. `find_all` finds all elements matching the specifications passed to it.
-1. `multi_find` finds a single element matching one of multiple specifications passed to it.
-1. `multi_find_all` finds all elements matching one of multiple specifications passed to it.
+1. `multi_find` finds a single element matching one of multiple specifications passed to it. Specifications are handled in order and only the first match is returned.
+1. `multi_find_all` finds all elements matching one of multiple specifications passed to it. Specifications are handled in order and only elements belonging to the first match are returned.
 
 In addition, a helper function is exposed that allows you to pick an element from a collection of elements.
 
