@@ -52,6 +52,7 @@ production:                   # 'production' test environment
 ```
 
 Which environment is chosen follows this logic:
+
 1. If no environment is specified, only global configuration values are used.
 1. If an environment is specified via the `default_env` configuration option, those environment's overrides are used.
 1. If the environment variable `TEST_ENV` is set, the environment from that variable is used.
