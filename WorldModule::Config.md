@@ -24,7 +24,7 @@ World(LapisLazuli) # or World(LapisLazuli::WorldModule::Config)
 As you can see by the example and the documentation so far:
 
 1. You can specify any relative configuration file.
-1. Input formats for the configuration file are (YAML)[http://www.yaml.org/] and (JSON)[http://www.json.org/].
+1. Input formats for the configuration file are [YAML](http://www.yaml.org/) and [JSON](http://www.json.org/).
 
 Additionally, you can override the entire configuration file locally. To do so, you need to create a file with the same path, name prefix and extension to the configuration file you specified before loading the config module (e.g. `foo/bar.yml`), but you add one of the following suffixes to the file name:
 
