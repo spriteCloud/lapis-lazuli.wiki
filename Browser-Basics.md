@@ -29,6 +29,34 @@ browser.close
 browser.goto "http://www.spritecloud.com"
 ```
 
+# Remote testing
+Lapis Lazuli supports Selenium grids out of the box:
+```ruby
+browser :remote, {
+  :url => "http://hub.browserstack.com/wd/hub/"
+  :user => "USERNAME",
+  :password => "PASSWORD_OR_APIKEY",
+  :caps => {
+    "browser" => "Firefox",
+    "browser_version" => "34.0",
+    "os" => "OS X",
+    "os_version" => "Yosemite",
+    "resolution" => "1024x768"
+  }
+}
+```
+If the configuration includes a ```remote``` settings object you can omit the settings. 
+
+A browser can override the configuration settings. The browser in the following example will have the same ```:url```, ```:user```, and ```:password``` but different ```:caps```. Capabilities are _not_ merged, so ```resolution``` will not be set
+```ruby
+browser.create :remote, :caps => {
+  "browser" => "IE",
+  "browser_version" => "9",
+  "os" => "Windows",
+  "os_version" => "7",
+}
+```
+
 # Further Reading
 
 All other functionality of the Browser class is either inherited from [the Watir browser](http://www.rubydoc.info/gems/watir-webdriver/Watir/Browser), or documented in one of the `BrowserModule` sections.
