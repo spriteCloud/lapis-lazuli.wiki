@@ -69,10 +69,6 @@ end
 
 It is advisable to use the second parameter for the default endpoint, and override it's value with VERSION_ENDPOINT whenever you need to.
 
-## Caveat
-
-Unfortunately, the `AfterConfiguration` hook is run without an initialized World object in cucumber. That means we cannot use LapisLazuli's configuration support for making all of this a little easier.
-
 ## Cucumber Profiles
 
 Luckily, [cucumber has its own configuration](https://github.com/cucumber/cucumber/wiki/cucumber.yml), and parses it prior to executing the `AfterConfiguration` hook.
@@ -83,3 +79,48 @@ As part of cucumber profiles, you can specify environment variables. You could s
 # config/cucumber.yml
 default: VERSION_ENDPOINT=http://some-url
 ```
+
+## Persistence
+
+In some cases, it is desirable to store software versions persistently, for example for post-mortem analysis when a test case went wrong. LapisLazuli provides all the necessary components to build this very simply.
+
+The first thing to do is to not use the default `AfterConfiguration` hook from cucumber, but rather [[LapisLazuli's own Start hook|WorldModule::Hooks]]. This hook gets executed at the start of a test suite - or rather, to be more precise, just before the first scenario in the test suite. The main difference is that it has access to a fully constructed cucumber World object, with all the convenience helpers LapisLazuli provides.
+
+```ruby
+World(LapisLazuli)
+ 
+LapisLazuli.Start do
+  LapisLazuli.fetch_versions "/version.json"
+end
+```
+
+Next, you can use the built-in [[metadata storage|WorldModule::Config#metadata]] to store the software versions in the metadata storage file.
+
+```ruby
+LapisLazuli.Start do
+  LapisLazuli.fetch_versions "/version.json"
+  metadata.set("software_versions", LapisLazuli.software_versions)
+end
+```
+
+If you're using [[spriteCloud Calliope|https://calliope.pro]] and want to display your software versions in its reports, there's a little more you have to do.
+
+At the time of writing, _spriteCloud Calliope_ only reports the browser and platform, both of which are pre-filled in `metadata` when a browser is *created*. Unfortunately, most test suites will create the browser instance after `LapisLazuli.Start` gets executed. You could conveniently use `LapisLazuli.After` instead, but might end up fetching versions with every scenario that gets executed.
+
+In this case, it's best to split the hook up into two separate pieces:
+
+```ruby
+LapisLazuli.Start do
+  # Fetch software versions once, at the start of the test suite.
+  LapisLazuli.fetch_versions "/version.json"
+end
+
+LapisLazuli.After do
+  # Overwrite e.g. the "platform" component of the automatically created metadata
+  data = metadata.get("browser")
+  data["platform"] = LapisLazuli.software_versions["my software"]
+  metadata.set("browser", data)
+end
+```
+
+And there you have it. You've overwritten a field in the LapisLazuli metadata file that gets reported by _spriteCloud Calliope_.
