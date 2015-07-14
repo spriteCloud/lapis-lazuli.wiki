@@ -10,6 +10,7 @@ Primarily, it adds support for functions either checking for or returning config
 - `env` same as `config`, but checks in the currently active test environment section of the configuration file.
 - `has_env_or_config?` first checks in the currently active test environment section, then in the global section of the configuration file.
 - `env_or_config` same as `config`, but performs the search as in `has_env_or_config?`.
+- `metadata` contains test suite metadata, see below.
 
 # Configuration File Location
 
@@ -72,3 +73,36 @@ $ lapis_lazuli config
 ```
 
 Note that you can override any of these reserved configuration options on the command line by specifying the same name in all upper case letters as an environment variable. For example, the `browser` option will be overridden by the `BROWSER` environment variable.
+
+# Metadata
+
+Test suites run in a certain environment, and often it is of interest to examine what environment that was after the fact. For this purpose, this module adds a `metadata` field to the World.
+
+The field is a key/value store; it's API primarily consists of a `has?`, `get` and a `set` method. They work much like you might expect:
+
+```ruby
+irb> metadata.get('x')
+=> nil
+irb> metadata.has?('x')
+=> false
+irb> metadata.set('x', 42)
+=> 42
+irb> metadata.has?('x')
+=> true
+irb> metadata.get('x')
+=> 42
+```
+
+In addition to this functionality, `metadata` has a `writeToFile(fname)` function that automatically gets called at the end of the testsuite. By default, the metadata is written to a file `./storage/metadata.json`, but it is possible to override this location with a `METADATA_FILE` environment variable.
+
+Note that `metadata` gets automatically populated with a value `"browser"`, whenever a browser instance is created:
+
+```ruby
+irb> browser.goto "some url" # Creates browser instance if none exists yet
+irb> metadata.get("browser")
+=> {
+  "name" => "browser name",
+  "version" => "browser version",
+  "platform" => "e.g. Linux",
+}
+```
