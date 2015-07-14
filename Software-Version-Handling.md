@@ -116,7 +116,8 @@ LapisLazuli.Start do
 end
 
 LapisLazuli.After do
-  # Overwrite e.g. the "platform" component of the automatically created metadata
+  # Overwrite e.g. the "platform" component of the automatically
+  # created metadata
   data = metadata.get("browser")
   data["platform"] = LapisLazuli.software_versions["my software"]
   metadata.set("browser", data)
