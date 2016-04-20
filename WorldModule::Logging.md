@@ -26,3 +26,11 @@ The module's configuration values are mostly concerned with the log file locatio
 Alternatively you can provide the `log_file` configuration option to override the location and name entirely.
 
 You can also specify a `log_level` configuration option instead of specifying it in code as shown above.
+
+# Combining with cucumber
+
+To show all your `log.debug` information during a local run use `-x`:
+```
+cucumber -t @my_tag -x
+```
+Best practice is to use the LL `log.debug` when outputting any extra information, instead of doing a `puts`.
