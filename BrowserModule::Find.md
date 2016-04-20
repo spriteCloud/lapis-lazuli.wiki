@@ -46,10 +46,12 @@ This syntax affords the flexibility of providing options to the functions, witho
 
 The following options are interpreted by all find functions:
 
-- `selectors` - a list of selectors by which to find elements. Implicit when no other options are provided (see above).
-- `pick` - one of the possible first parameter values to the `pick_one` function. Note that for `find` and `multi_find`, the default is to pick the first element found.
-- `mode` - one of `match_one` or `match_all` - determines whether the multi find functions return after finding a single element matching any _one_ of the provided selectors, or only when _all_ selectors given match at least one element.
-- `filter_by` - the expected value is a symbol that the element responds to, e.g. `:present?`. If provided, only present elements (in the example) will be matched.
+- `:selectors` - a list of selectors by which to find elements. Implicit when no other options are provided (see above).
+- `:pick` - one of the possible first parameter values to the `pick_one` function. Note that for `find` and `:multi_find`, the default is to pick the first element found.
+- `:mode` - one of `match_one` or `match_all` - determines whether the multi find functions return after finding a single element matching any _one_ of the provided selectors, or only when _all_ selectors given match at least one element.
+- `:filter_by` - the expected value is a symbol that the element responds to, e.g. `:present?`. If provided, only present elements (in the example) will be matched.
+- `:context` - give a found element to search within.
+- `:message` - when failing, raise a custom message.
 
 # Selectors
 
@@ -115,4 +117,11 @@ browser.find(:like => {
 
 # Finding based on name, id or text
 browser.find("login")
+
+# Finding an element within another element
+form = browser.find("register_form")
+firstname_field = browser.find(
+    :input => {:name => 'firstname'},
+    :context => form
+)
 ```
